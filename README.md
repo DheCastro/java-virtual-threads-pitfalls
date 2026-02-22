@@ -89,8 +89,8 @@ java -Djdk.tracePinnedThreads=full src/ThreadPinningDemo.java
 
 ## Artigos relacionados
 
-- [Parte 1 — Virtual Threads no Java 21: O Fim da Era da Escassez (e as Armadilhas que Podem Lhe Derrubar)](https://dev.to)
-- [Parte 2 — Virtual Threads em Produção de Verdade: Docker, Kubernetes e o que os Dashboards não te Contam](https://dev.to)
+- [Parte 1 — Virtual Threads no Java 21: O Fim da Era da Escassez (e as Armadilhas que Podem Lhe Derrubar)](https://dev.to/dhellano_castro_c5aba0c56/virtual-threads-no-java-21-o-fim-da-era-da-escassez-e-as-armadilhas-que-podem-lhe-derrubar-1m4k)
+- [Parte 2 — Virtual Threads em Produção de Verdade: Docker, Kubernetes e o que os Dashboards não te Contam](https://dev.to/dhellano_castro_c5aba0c56/virtual-threads-em-producao-de-verdade-docker-kubernetes-e-o-que-os-dashboards-nao-te-contam-3na6)
 
 ---
 
