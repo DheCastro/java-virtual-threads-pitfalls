@@ -1,4 +1,106 @@
-# java-virtual-threads-pitfalls
+# java-virtual-threads-pitfalls (EN-US)
+
+Practical, executable demos of the key concepts and pitfalls of **Project Loom (Java 21)**.
+
+Each class is self-contained, with no external dependencies, and produces explanatory logs that make the concepts visible in real time.
+
+> Supporting repository for the **Java in Real Production** article series, published on [dev.to](https://dev.to) — links at the bottom of this README.
+
+---
+
+## Prerequisites
+
+**Java 21+** — nothing here works without it.
+
+```bash
+java -version
+# openjdk 21 or higher
+```
+
+---
+
+## Demos
+
+### 1. `VirtualThreadsDemo.java` — The Stampede Effect
+Demonstrates what happens when Virtual Threads access a limited resource (database) with no concurrency control.
+
+| Scenario | Result |
+|---|---|
+| Without control | 420 out of 500 requests rejected (84% failure rate) |
+| With `Semaphore` | 500 out of 500 requests processed, zero rejections |
+
+```bash
+java src/VirtualThreadsDemo.java
+```
+
+---
+
+### 2. `ThreadBenchmark.java` — Platform vs Virtual Threads
+Comparative benchmark between Platform Threads and Virtual Threads across two distinct workload profiles, with a full report on time, throughput, and memory.
+
+| Scenario | What it measures |
+|---|---|
+| Pure I/O | Where Virtual Threads shine — gains can exceed 20x |
+| I/O + CPU | The honest counterpoint — gains exist, but are smaller |
+
+```bash
+java src/ThreadBenchmark.java
+```
+
+To adjust the load volume, edit the constants at the top of the class:
+
+```java
+private static final int[] WORKLOADS           = { 100, 500, 1_000, 5_000, 10_000 };
+private static final int   IO_LATENCY_MS       = 100;
+private static final int   CPU_WORK_ITERATIONS = 50_000;
+```
+
+---
+
+### 3. `ThreadPinningDemo.java` — Thread Pinning
+Demonstrates the `synchronized` + I/O problem (Thread Pinning) and the fix with `ReentrantLock`. Log timestamps make the behavior visible to the naked eye.
+
+| Scenario | Time (20 threads × 300ms of I/O) |
+|---|---|
+| `synchronized` + I/O | ~6,000ms — threads execute serially |
+| `ReentrantLock` + I/O outside the lock | ~300ms — threads execute in parallel |
+
+```bash
+java src/ThreadPinningDemo.java
+```
+
+To see pinning reported by the JVM itself:
+
+```bash
+java -Djdk.tracePinnedThreads=full src/ThreadPinningDemo.java
+```
+
+---
+
+## Concepts Covered
+
+- Difference between **Platform Threads**, **Virtual Threads**, and **Carrier Threads**
+- **Thread Pinning** — when and why `synchronized` blocks Carrier Threads
+- **Stampede Effect** — how Virtual Threads can bring down a database without concurrency control
+- `Semaphore` as an access control mechanism for scarce resources
+- Throughput and memory comparison between both thread models
+
+---
+
+## Related Articles
+
+- [Part 1 — Virtual Threads in Java 21: The End of the Scarcity Era (and the Pitfalls That Can Take You Down)](#)
+- [Part 2 — Virtual Threads in Real Production: Docker, Kubernetes, and What the Dashboards Don't Tell You](#)
+
+---
+
+## References
+
+- [JEP 444 — Virtual Threads (Java 21)](https://openjdk.org/jeps/444)
+- [JEP 491 — Synchronize Virtual Threads without Pinning (Java 24)](https://openjdk.org/jeps/491)
+- [Spring Boot 3.2 Release Notes — Virtual Threads](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes)
+
+# java-virtual-threads-pitfalls (PT-BR)
 
 Demonstrações práticas e executáveis dos principais conceitos e armadilhas do **Project Loom (Java 21)**.
 
